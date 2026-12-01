@@ -5,14 +5,14 @@
 了简历式模板后，本脚本改为校验该模板的最低要求：
 
   1. 一屏可读（行数 / 字节数上限）；
-  2. 必含四块信息与两个入口（治理引用行、平台 repositories 索引）；
+  2. 必含专注领域、代表项目、项目矩阵、协作方式与两个索引入口；
   3. 不得回退为长模板（展示图、HTML 卡片、完整英文镜像、软件项目章节）；
   4. 代表项目表格仍受 7 条结构不变量约束，且**恰好 2 个**（账号当前
      pinned、star 最高的两个仓库；是否为 pinned 由 check_public_index.py 校验）；
-  5. 过期仓库名 / 徽章串仍禁止出现。
+  5. 项目矩阵由 render_project_matrix.py 从治理数据生成，标记区保持同步；
+  6. 过期仓库名 / 徽章串仍禁止出现。
 
-完整公开项目清单不再由 README 维护，交给 GitHub 账号 repositories 页；
-链接真实性与 pinned 一致性由 check_public_index.py 校验。
+完整公开项目矩阵由构建时脚本从治理 desired-state 生成；平台仓索引仍保留。
 
 Must be run from the repository root (reads README.md by relative path).
 """
@@ -43,6 +43,9 @@ if len(raw) > MAX_BYTES:
 required = (
     "## 专注领域",
     "## 代表项目",
+    "## 项目矩阵",
+    "<!-- project-matrix:start -->",
+    "<!-- project-matrix:end -->",
     "## 协作方式",
     "**常用技术栈**",
     "https://github.com/ReSerendipity/.github/tree/main/governance",
@@ -72,6 +75,7 @@ for text in forbidden:
 
 for stale in (
     "github.com/ReSerendipity/TTS_MultiModel",
+    "github.com/ReSerendipity/SeedVR2-Lite)",
     "github.com/ReSerendipity/SeedVR2-lite",
     "open%20source-Apache--2.0",
 ):
@@ -90,9 +94,25 @@ def is_separator_row(stripped_line: str) -> bool:
     return bool(cells) and all(SEPARATOR_CELL_RE.fullmatch(cell) for cell in cells)
 
 
+def section_bounds(lines: list[str], heading: str) -> tuple[int, int]:
+    matches = [index for index, line in enumerate(lines) if line.strip() == heading]
+    if len(matches) != 1:
+        raise SystemExit(f"README.md must contain exactly one {heading!r} section")
+    start = matches[0]
+    end = next(
+        (index for index in range(start + 1, len(lines)) if re.match(r"^##\s+", lines[index])),
+        len(lines),
+    )
+    return start, end
+
+
+featured_start, featured_end = section_bounds(lines, "## 代表项目")
+featured_lines = lines[featured_start + 1 : featured_end]
+featured_text = "\n".join(featured_lines)
+
 seen_slugs: dict[str, int] = {}
 row_count = 0
-for lineno, line in enumerate(lines, start=1):
+for lineno, line in enumerate(featured_lines, start=featured_start + 2):
     stripped = line.strip()
     if not stripped.startswith("|"):
         continue
@@ -132,8 +152,8 @@ if row_count != EXPECTED_FEATURED:
         f"{EXPECTED_FEATURED} (the account's pinned repos)"
     )
 
-# 表格以外的项目链接也要计入，避免把清单藏在散文里绕开数量上限
-linked_slugs = set(REPO_LINK_RE.findall(readme)) - {OWNER, ".github"}
+# 项目矩阵链接不属于代表项目；数量约束只作用于「代表项目」section。
+linked_slugs = set(REPO_LINK_RE.findall(featured_text)) - {OWNER, ".github"}
 if len(linked_slugs) != EXPECTED_FEATURED:
     raise SystemExit(
         f"README.md links to {len(linked_slugs)} project repos; 8.2 requires exactly "

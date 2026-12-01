@@ -1,7 +1,7 @@
 # 发布 / 回滚 规范（本仓本地化）
 
-> **来源与权威**：公共条款见 `ReSerendipity/.github` 的 `REPOSITORY_GUIDELINES.md` §10（发布 / 分发统一规范）。
-> 本文件由同仓 `RELEASE_GOVERNANCE_TEMPLATE.md` 复制而来，只填**本仓特有**内容，**不重写、不抵触 §10 的公共条款**。
+> **来源与权威**：公共条款见 `ReSerendipity/.github` 的 `governance/REPOSITORY_GUIDELINES.md` §10（发布 / 分发统一规范）。
+> 本文件由同仓 `governance/templates/RELEASE_GOVERNANCE_TEMPLATE.md` 复制而来，只填**本仓特有**内容，**不重写、不抵触 §10 的公共条款**。
 > 占位符已逐项替换为本仓真值；未确定项标注「待定（负责人 + 触发条件）」。
 
 ---
@@ -37,7 +37,7 @@
 5. 远端建 **draft Release** 并挂资产 → 人工审核后 `published`；
 6. 盯到终态：`gh run list` 确认成功；红了当场修或 revert 止损。
 
-> 当前 `.github/workflows/` 下**没有** `release.yml`，也**不会**为本仓硬建该 workflow（理由见文末「发布链现状判定」）。现存 workflow 是 `ci.yml`（README 静态门禁）与 `dco-signoff.yml`（DCO 签名检查，2026-10-29 接入，仅 `workflow_dispatch` 手动入口、未启用自动触发），均不属于发布链。
+> 当前 `.github/workflows/` 下**没有** `release.yml`，也**不会**为本仓硬建该 workflow（理由见文末「发布链现状判定」）。现存 workflow 是 `ci.yml`（README 静态门禁：README 存在且非空、内容契约、项目矩阵漂移、代表项目链接，共四步）与 `dco-signoff.yml`（DCO 签名检查，2026-10-29 接入，仅 `workflow_dispatch` 手动入口、未启用自动触发），均不属于发布链。
 
 ## 4. 分发产物与完整性
 
@@ -58,9 +58,10 @@
 - **回滚后验证**：在仓库根目录跑
   ```bash
   python3 .github/scripts/check_readme.py
+  python3 .github/scripts/render_project_matrix.py --check
   python3 .github/scripts/check_public_index.py
   ```
-  两步全绿即说明 README 门禁未被破坏；`check_public_index.py` 返回 2（GitHub API 不可达）时按 `ci.yml` 口径只告警、不判红。
+  三步全绿即说明 README 与矩阵门禁未被破坏；`render_project_matrix.py` 的任何非零退出（含 exit 2）都硬失败，`check_public_index.py` 返回 2（GitHub API 不可达）时按 `ci.yml` 口径只告警、不判红。
 
 ## 6. SLA / 错误预算
 
@@ -70,8 +71,8 @@
 
 - [ ] 版本位全部同步（见 §1 清单）——**N/A（无版本位）**
 - [ ] CHANGELOG `[Unreleased]` 已改版本 + 日期——**N/A（无发版）**
-- [ ] 测试 / 覆盖率门禁命令通过——**N/A（本仓无测试套件；CI 门禁为 README 完整性检查）**
-- [ ] lint / format 全绿——**N/A（无代码）**
+- [ ] 测试 / 覆盖率门禁命令通过——**N/A（本仓无测试套件；CI 四步门禁为 README / 矩阵完整性检查）**
+- [ ] lint / format 全绿——**N/A（无应用代码；Python 脚本以语法检查与静态门禁覆盖）**
 - [ ] 镜像类仓：Trivy 阻断通过、豁免已登记——**N/A（无镜像）**
 - [ ] 镜像类仓：`provenance: true` + `sbom: true` 已开——**N/A（无镜像）**
 - [x] **本地未产出任何发布交付物**（当前成立；未来建链后也必须保持全部远端构建）
@@ -84,10 +85,10 @@
 
 判断依据（均可在本仓现场复核）：
 
-1. **无任何构建 / 打包 / 清单文件**：根目录仅 `README.md`、`.mailmap`、`.gitignore`（根 `AGENTS.md` 为本地文件，按 `.gitignore` 不入库）；不存在 `pyproject.toml`、`package.json`、`Cargo.toml`、`go.mod`、`Dockerfile`、`Tauri.conf.json`、`requirements*.txt` 等任何可分发物的构建入口。
-2. **现存 workflow 均非发布链**：`.github/workflows/ci.yml` 只跑三步——`README.md` 存在且非空、`check_readme.py`（§8.2 简历式精简模板：长度上限、必需信息块、禁止长模板回归、恰好 2 个代表项目的表格结构）、`check_public_index.py`（代表项目链接有效性与账号 pinned 一致性；公开仓集合不可达时只告警）；另有 `dco-signoff.yml`（2026-10-29 接入的手动 DCO 检查入口，未启用自动触发）；**没有任何 build / package / release / publish job**。
+1. **无任何构建 / 打包 / 清单文件**：根目录保留 `README.md`、`CHANGELOG.md`、社区健康文档、`.mailmap` 与 `.gitignore`（根 `AGENTS.md` 为本地文件，按 `.gitignore` 不入库）；不存在 `pyproject.toml`、`package.json`、`Cargo.toml`、`go.mod`、`Dockerfile`、`Tauri.conf.json`、`requirements*.txt` 等任何可分发物的构建入口。
+2. **现存 workflow 均非发布链**：`.github/workflows/ci.yml` 只跑四步——`README.md` 存在且非空、`check_readme.py`（§8.2 简历式精简模板：长度上限、必需信息块、禁止长模板回归、恰好 2 个代表项目的表格结构）、`render_project_matrix.py --check`（从治理 desired-state 校验公开项目矩阵；漂移或 API / 数据错误均硬失败）、`check_public_index.py`（代表项目链接有效性与账号 pinned 一致性；公开仓集合不可达时只告警）；另有 `dco-signoff.yml`（2026-10-29 接入的手动 DCO 检查入口，未启用自动触发）；**没有任何 build / package / release / publish job**。
 3. **无 tag、无 Release**：`git tag` 为空、`gh release list` 为空，本仓历史上从未打过 tag 或发过 Release。
-4. **README 所列项目不在本仓分发**：代表项目链接指向的 `TTS-MultiModel`、`SeedVR2-Lite`（账号当前 pinned、star 最高的两个仓库）均为**其它独立仓库**，本仓仅做链接索引，不在此构建或打包它们；其余项目由 GitHub `?tab=repositories` 承载。
+4. **README 所列项目不在本仓分发**：代表项目链接指向的 `TTS-MultiModel`、`SeedVR2-Turbo`（账号当前 pinned、star 最高的两个仓库）均为**其它独立仓库**，本仓仅做链接索引，不在此构建或打包它们；其余公开项目由生成矩阵与 GitHub `?tab=repositories` 承载。
 5. **内容性质**：本仓是与账号同名的 GitHub profile 主页仓，对外产出就是一份静态 Markdown 主页，本身不存在"可分发产物"。
 
 **触发条件（何时再建链）**：当且仅当本仓未来出现可分发产物时——典型情形为 (a) 把静态主页发布到 GitHub Pages 形成可部署站点，或 (b) 本仓开始承担某包 / 镜像 / 安装包的构建分发职责——再由账号所有者授权，按 §10 建最小发布链：`push: tags: v*` 触发的 `release.yml` + 产物 `SHA256SUMS.txt`，**不引入 `latest`、不建 / 保留任何 GPG 签名流程**。负责人：**ReSerendipity（账号所有者）**。

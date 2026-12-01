@@ -2,8 +2,9 @@
 
 Since governance 8.2 (2026-11-12), the README is a one-screen profile resume:
 it lists exactly the account's two pinned repositories (the highest-starred
-ones), and the complete index is GitHub's own repositories tab (always current,
-no hand-maintained table). This script verifies:
+ones). A generated matrix below the featured section indexes public projects;
+this script deliberately scopes its checks to the featured section.
+It verifies:
 
   * the README keeps the platform full-index link;
   * it lists exactly EXPECTED_FEATURED project links;
@@ -50,6 +51,19 @@ def read_readme() -> str:
         print(f"cannot read README.md from the current directory: {exc}")
         print("run this script from the repository root")
         return None
+
+
+def featured_section(readme: str) -> str | None:
+    lines = readme.splitlines()
+    matches = [index for index, line in enumerate(lines) if line.strip() == "## 代表项目"]
+    if len(matches) != 1:
+        return None
+    start = matches[0]
+    end = next(
+        (index for index in range(start + 1, len(lines)) if re.match(r"^##\s+", lines[index])),
+        len(lines),
+    )
+    return "\n".join(lines[start + 1 : end])
 
 
 def list_public_repos():
@@ -115,11 +129,15 @@ def main() -> int:
     if FULL_INDEX not in readme:
         print(f"README.md must link to the platform-maintained full index: {FULL_INDEX}")
         return 1
+    featured_text = featured_section(readme)
+    if featured_text is None:
+        print("README.md must contain exactly one '## 代表项目' section")
+        return 1
     repos = list_public_repos()
     if repos is None:
         return 2
 
-    featured = set(ROW_URL_RE.findall(readme)) - EXCLUDED
+    featured = set(ROW_URL_RE.findall(featured_text)) - EXCLUDED
     stale = sorted(featured - repos)
     pinned = list_pinned_repos()
     not_pinned = sorted(featured - pinned) if pinned else []
