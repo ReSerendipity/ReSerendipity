@@ -5,14 +5,14 @@
 了简历式模板后，本脚本改为校验该模板的最低要求：
 
   1. 一屏可读（行数 / 字节数上限）；
-  2. 必含专注领域、代表项目、项目矩阵、协作方式与两个索引入口；
-  3. 不得回退为长模板（展示图、HTML 卡片、完整英文镜像、软件项目章节）；
+  2. 必含专注领域、代表项目、协作方式与平台完整索引入口；
+  3. 不得回退为长模板或铺开公开项目清单（展示图、HTML 卡片、完整英文镜像、软件项目章节）；
   4. 代表项目表格仍受 7 条结构不变量约束，且**恰好 2 个**（账号当前
      pinned、star 最高的两个仓库；是否为 pinned 由 check_public_index.py 校验）；
-  5. 项目矩阵由 render_project_matrix.py 从治理数据生成，标记区保持同步；
+  5. 除两个代表项目与平台索引外，不得出现其他公开仓库链接；
   6. 过期仓库名 / 徽章串仍禁止出现。
 
-完整公开项目矩阵由构建时脚本从治理 desired-state 生成；平台仓索引仍保留。
+平台仓索引是完整项目清单的唯一展示入口，不在主页维护项目矩阵。
 
 Must be run from the repository root (reads README.md by relative path).
 """
@@ -43,9 +43,6 @@ if len(raw) > MAX_BYTES:
 required = (
     "## 专注领域",
     "## 代表项目",
-    "## 项目矩阵",
-    "<!-- project-matrix:start -->",
-    "<!-- project-matrix:end -->",
     "## 协作方式",
     "**常用技术栈**",
     "https://github.com/ReSerendipity/.github/tree/main/governance",
@@ -65,6 +62,9 @@ forbidden = (
     "### 系统要求",
     "### 使用示例",
     "### 全部公开项目",
+    "## 项目矩阵",
+    "<!-- project-matrix:start -->",
+    "<!-- project-matrix:end -->",
 )
 for text in forbidden:
     if text in readme:
@@ -152,12 +152,14 @@ if row_count != EXPECTED_FEATURED:
         f"{EXPECTED_FEATURED} (the account's pinned repos)"
     )
 
-# 项目矩阵链接不属于代表项目；数量约束只作用于「代表项目」section。
-linked_slugs = set(REPO_LINK_RE.findall(featured_text)) - {OWNER, ".github"}
-if len(linked_slugs) != EXPECTED_FEATURED:
+# 全文只允许两个代表项目的仓库链接；治理仓与平台索引不属于项目清单。
+all_linked_slugs = set(REPO_LINK_RE.findall(readme)) - {OWNER, ".github"}
+if all_linked_slugs != seen_slugs.keys():
+    unexpected = sorted(all_linked_slugs - seen_slugs.keys())
     raise SystemExit(
-        f"README.md links to {len(linked_slugs)} project repos; 8.2 requires exactly "
-        f"{EXPECTED_FEATURED} pinned projects"
+        "README.md contains project links outside the exactly-two featured set: "
+        + ", ".join(unexpected)
+        + "; leave the full project list to the platform repository index"
     )
 
 print(

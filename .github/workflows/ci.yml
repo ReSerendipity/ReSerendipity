@@ -28,10 +28,6 @@ jobs:
         run: python3 .github/scripts/check_readme.py
       - name: README contract negative tests
         run: python3 .github/scripts/tests/check_readme_contract.py
-      - name: Check project matrix drift
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python3 .github/scripts/render_project_matrix.py --check
       - name: Check featured project links
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

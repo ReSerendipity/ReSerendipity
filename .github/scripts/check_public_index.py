@@ -2,7 +2,7 @@
 
 Since governance 8.2 (2026-11-12), the README is a one-screen profile resume:
 it lists exactly the account's two pinned repositories (the highest-starred
-ones). A generated matrix below the featured section indexes public projects;
+ones). The platform repository index carries the complete project list;
 this script deliberately scopes its checks to the featured section.
 It verifies:
 

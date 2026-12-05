@@ -23,28 +23,10 @@
 
 | 项目 | 说明 |
 |---|---|
-| [TTS-MultiModel](https://github.com/ReSerendipity/TTS-MultiModel) | 六引擎本地 TTS 工作台：声音克隆、声音设计、多角色配音，Windows / Linux / Docker（Apache-2.0） |
+| [TTS-Turbo](https://github.com/ReSerendipity/TTS-Turbo) | 多引擎本地 TTS 工作台：声音克隆、声音设计、多角色配音，Windows / Linux / Docker（Apache-2.0） |
 | [SeedVR2-Turbo](https://github.com/ReSerendipity/SeedVR2-Turbo) | 视频 / 图像超分：桌面版 + 网页版，批量修复，无需 ComfyUI（Apache-2.0） |
 
-完整公开项目矩阵见下；也可前往 [Repositories](https://github.com/ReSerendipity?tab=repositories) 查看平台自动维护的完整列表。
-
-## 项目矩阵
-
-<!-- project-matrix:start -->
-| delivery | lifecycle | 公开项目 |
-|---|---|---|
-| release | active | [DraftPeek](https://github.com/ReSerendipity/DraftPeek)<br>[SeedVR2-Turbo](https://github.com/ReSerendipity/SeedVR2-Turbo)<br>[SpiritPal](https://github.com/ReSerendipity/SpiritPal)<br>[TTS-MultiModel](https://github.com/ReSerendipity/TTS-MultiModel)<br>[VOSR2-Flash](https://github.com/ReSerendipity/VOSR2-Flash) |
-| release | maintenance | [Card-Studio](https://github.com/ReSerendipity/Card-Studio)<br>[Health-Info-Card](https://github.com/ReSerendipity/Health-Info-Card)<br>[Image-DuoModel](https://github.com/ReSerendipity/Image-DuoModel)<br>[Lineart-Painter](https://github.com/ReSerendipity/Lineart-Painter)<br>[MiniMax-H3-Lite](https://github.com/ReSerendipity/MiniMax-H3-Lite) |
-| release | archived | [Android-IconAutoArrange](https://github.com/ReSerendipity/Android-IconAutoArrange) |
-| library | archived | [RTX-VSR-Lite](https://github.com/ReSerendipity/RTX-VSR-Lite) |
-| service | maintenance | [Code-Time-Machine-1024](https://github.com/ReSerendipity/Code-Time-Machine-1024) |
-| service | archived | [Free-Model-Probe](https://github.com/ReSerendipity/Free-Model-Probe)<br>[Mooncake-Deconstruction](https://github.com/ReSerendipity/Mooncake-Deconstruction)<br>[Unfading-Wall](https://github.com/ReSerendipity/Unfading-Wall) |
-| tool | active | [ComfyUI-Experiment-Toolbox](https://github.com/ReSerendipity/ComfyUI-Experiment-Toolbox)<br>[dsh-superagent](https://github.com/ReSerendipity/dsh-superagent)<br>[GameShell](https://github.com/ReSerendipity/GameShell)<br>[Github-Repo-Scan](https://github.com/ReSerendipity/Github-Repo-Scan)<br>[Saltline-plus](https://github.com/ReSerendipity/Saltline-plus)<br>[Website-Site-Toolchain](https://github.com/ReSerendipity/Website-Site-Toolchain)<br>[winlator-app](https://github.com/ReSerendipity/winlator-app) |
-| tool | maintenance | [ComfyUI-BatchPromptLoader](https://github.com/ReSerendipity/ComfyUI-BatchPromptLoader) |
-| tool | archived | [ChatGPT-Timezone-Fix](https://github.com/ReSerendipity/ChatGPT-Timezone-Fix)<br>[Junction-Scanner](https://github.com/ReSerendipity/Junction-Scanner)<br>[Multi-Tracker](https://github.com/ReSerendipity/Multi-Tracker) |
-| content | active | [ReSerendipity](https://github.com/ReSerendipity/ReSerendipity) |
-| policy | active | [.github](https://github.com/ReSerendipity/.github) |
-<!-- project-matrix:end -->
+其余项目统一由平台索引展示，请前往 [Repositories](https://github.com/ReSerendipity?tab=repositories) 查看完整列表。
 
 ## 协作方式
 

@@ -30,8 +30,8 @@ BASE = """# ReSerendipity
 
 | 项目 | 说明 |
 |---|---|
-| [SeedVR2-Lite](https://github.com/ReSerendipity/SeedVR2-Lite) | 视频 / 图像超分 |
-| [TTS-MultiModel](https://github.com/ReSerendipity/TTS-MultiModel) | 六引擎本地 TTS 工作台 |
+| [SeedVR2-Turbo](https://github.com/ReSerendipity/SeedVR2-Turbo) | 视频 / 图像超分 |
+| [TTS-Turbo](https://github.com/ReSerendipity/TTS-Turbo) | 六引擎本地 TTS 工作台 |
 
 其余项目见 [Repositories](https://github.com/ReSerendipity?tab=repositories)。
 
@@ -81,22 +81,22 @@ def main() -> int:
     run_case("T5 禁止展示图", BASE.replace("## 专注领域", "![badge](x)\n\n## 专注领域"), 1)
     run_case(
         "T6 过期仓库名",
-        BASE.replace("TTS-MultiModel", "TTS_MultiModel"),
+        BASE.replace("TTS-Turbo", "TTS_MultiModel"),
         1,
     )
     run_case(
         "T7 项目行缺说明列",
         BASE.replace(
-            "| [SeedVR2-Lite](https://github.com/ReSerendipity/SeedVR2-Lite) | 视频 / 图像超分 |",
-            "| [SeedVR2-Lite](https://github.com/ReSerendipity/SeedVR2-Lite) |",
+            "| [SeedVR2-Turbo](https://github.com/ReSerendipity/SeedVR2-Turbo) | 视频 / 图像超分 |",
+            "| [SeedVR2-Turbo](https://github.com/ReSerendipity/SeedVR2-Turbo) |",
         ),
         1,
     )
     run_case(
         "T8 代表项目多于 2 个",
         BASE.replace(
-            "| [TTS-MultiModel](https://github.com/ReSerendipity/TTS-MultiModel) | 六引擎本地 TTS 工作台 |",
-            "| [TTS-MultiModel](https://github.com/ReSerendipity/TTS-MultiModel) | 六引擎本地 TTS 工作台 |\n"
+            "| [TTS-Turbo](https://github.com/ReSerendipity/TTS-Turbo) | 六引擎本地 TTS 工作台 |",
+            "| [TTS-Turbo](https://github.com/ReSerendipity/TTS-Turbo) | 六引擎本地 TTS 工作台 |\n"
             "| [Other](https://github.com/ReSerendipity/Other) | 另一个项目 |",
         ),
         1,
@@ -104,6 +104,14 @@ def main() -> int:
     run_case(
         "T9 表格外多一个项目链接",
         BASE + "\n另见 https://github.com/ReSerendipity/Other\n",
+        1,
+    )
+    run_case(
+        "T10 禁止恢复项目矩阵",
+        BASE.replace(
+            "## 协作方式",
+            "## 项目矩阵\n\n| 项目 |\n|---|\n| [Other](https://github.com/ReSerendipity/Other) |\n\n## 协作方式",
+        ),
         1,
     )
 

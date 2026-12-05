@@ -1,13 +1,13 @@
 # 文档索引（ReSerendipity）
 
-> 最后核对日期：2026-11-28
+> 最后核对日期：2026-12-05
 > 本文件为仓内文档入口索引；tracked 与本地文件分别列示，避免把忽略文件误当作可引用正本。
 
 ## 现行文档
 
 | 路径 | 用途 | 状态 |
 |---|---|---|
-| [`README.md`](../README.md) | 对外身份简介（简历式精简模板，治理 §8.2；一屏展示作者 / 领域 / 2 个 pinned 代表项目 / 公开项目矩阵 / 索引入口） | 现行 |
+| [`README.md`](../README.md) | 对外身份简介（简历式精简模板，治理 §8.2；一屏展示作者 / 领域 / 2 个 pinned 代表项目 / 平台完整索引入口） | 现行 |
 | [`CHANGELOG.md`](../CHANGELOG.md) | 变更记录（Keep a Changelog） | 现行 |
 | [`CODE_OF_CONDUCT.md`](../CODE_OF_CONDUCT.md) | 社区行为准则 | 现行 |
 | [`SECURITY.md`](../SECURITY.md) | 安全响应流程 | 现行 |
