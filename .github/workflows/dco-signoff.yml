@@ -24,8 +24,8 @@ permissions:
 
 jobs:
   dco:
-    uses: ReSerendipity/.github/.github/workflows/dco-signoff.yml@7fcf6089ceec3385285fb18cb915db35a6424474
+    uses: ReSerendipity/.github/.github/workflows/dco-signoff.yml@d50e81241480dbdef5b5fa8bbf69567abe379e21
     with:
       base_sha: ${{ inputs.base_sha }}
       head_sha: ${{ inputs.head_sha }}
-      governance_ref: 7fcf6089ceec3385285fb18cb915db35a6424474
+      governance_ref: d50e81241480dbdef5b5fa8bbf69567abe379e21
