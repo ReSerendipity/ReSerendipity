@@ -24,7 +24,7 @@
 | 项目 | 说明 |
 |---|---|
 | [TTS-MultiModel](https://github.com/ReSerendipity/TTS-MultiModel) | 六引擎本地 TTS 工作台：声音克隆、声音设计、多角色配音，Windows / Linux / Docker（Apache-2.0） |
-| [SeedVR2-Lite](https://github.com/ReSerendipity/SeedVR2-Lite) | 视频 / 图像超分：桌面版 + 网页版，批量修复，无需 ComfyUI（Apache-2.0） |
+| [SeedVR2-Turbo](https://github.com/ReSerendipity/SeedVR2-Turbo) | 视频 / 图像超分：桌面版 + 网页版，批量修复，无需 ComfyUI（Apache-2.0） |
 
 其余项目（含归档与实验项目）见 [Repositories](https://github.com/ReSerendipity?tab=repositories)，由 GitHub 自动更新，无需手工维护清单。
 
